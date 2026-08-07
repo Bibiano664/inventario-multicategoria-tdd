@@ -66,4 +66,67 @@ class ProductoRepositorioMemoriaTest {
 
         assertEquals(2, repositorio.listarTodos().size());
     }
+
+    @Test
+    @DisplayName("Debe devolver solamente productos de la categoria solicitada")
+    void debeListarProductosPorCategoria() {
+        Producto camiseta = new Producto(
+                40L,
+                "Camiseta azul",
+                Categoria.ROPA,
+                299.99,
+                10,
+                3
+        );
+
+        Producto pantalon = new Producto(
+                41L,
+                "Pantalon negro",
+                Categoria.ROPA,
+                549.99,
+                8,
+                2
+        );
+
+        Producto chocolate = new Producto(
+                42L,
+                "Chocolate con leche",
+                Categoria.DULCE,
+                30.00,
+                20,
+                5
+        );
+
+        repositorio.guardar(camiseta);
+        repositorio.guardar(pantalon);
+        repositorio.guardar(chocolate);
+
+        var resultados = repositorio.listarPorCategoria(Categoria.ROPA);
+
+        assertEquals(2, resultados.size());
+        assertTrue(
+                resultados.stream()
+                        .allMatch(producto ->
+                                producto.getCategoria() == Categoria.ROPA)
+        );
+    }
+
+    @Test
+    @DisplayName("Debe devolver lista vacia cuando no existen productos de la categoria")
+    void debeDevolverListaVaciaCuandoNoExistenProductos() {
+        Producto gorra = new Producto(
+                43L,
+                "Gorra negra",
+                Categoria.GORRA,
+                199.99,
+                7,
+                2
+        );
+
+        repositorio.guardar(gorra);
+
+        var resultados = repositorio.listarPorCategoria(Categoria.ZAPATO);
+
+        assertTrue(resultados.isEmpty());
+    }
 }
