@@ -2,8 +2,6 @@ name: Pruebas Maven y cobertura
 
 on:
   push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
