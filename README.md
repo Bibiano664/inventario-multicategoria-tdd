@@ -15,6 +15,7 @@ minimo permitido.
 ## Funcionalidades
 
 - Registro y consulta de productos.
+- Filtro de productos por categoria.
 - Categorias de ropa, gorras, zapatos y dulces.
 - Entradas de mercancia.
 - Salidas de inventario.
@@ -73,7 +74,7 @@ El proyecto se desarrollo siguiendo el ciclo TDD:
 - Prueba de integracion del flujo completo.
 - Verificacion automatica de cobertura con JaCoCo.
 
-Actualmente se ejecutan 13 pruebas con:
+Actualmente se ejecutan 15 pruebas con:
 
 - 100 por ciento de cobertura de instrucciones.
 - 100 por ciento de cobertura de decisiones.

@@ -6,13 +6,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import com.cesun.inventario.modelo.Categoria;
 import com.cesun.inventario.modelo.Producto;
 
 /**
  * Implementacion en memoria del repositorio de productos.
  *
  * Esta clase se encarga exclusivamente del almacenamiento,
- * mientras que las reglas de negocio permanecen en otras clases.
+ * mientras que las reglas de negocio permanecen separadas.
  */
 public class ProductoRepositorioMemoria implements ProductoRepositorio {
 
@@ -32,5 +33,14 @@ public class ProductoRepositorioMemoria implements ProductoRepositorio {
     @Override
     public List<Producto> listarTodos() {
         return new ArrayList<>(productos.values());
+    }
+
+    @Override
+    public List<Producto> listarPorCategoria(Categoria categoria) {
+        return productos.values()
+                .stream()
+                .filter(producto ->
+                        producto.getCategoria() == categoria)
+                .toList();
     }
 }
