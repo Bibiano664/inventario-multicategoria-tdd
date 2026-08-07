@@ -74,7 +74,7 @@ El proyecto se desarrollo siguiendo el ciclo TDD:
 - Prueba de integracion del flujo completo.
 - Verificacion automatica de cobertura con JaCoCo.
 
-Actualmente se ejecutan 15 pruebas con:
+Actualmente se ejecutan 16 pruebas con:
 
 - 100 por ciento de cobertura de instrucciones.
 - 100 por ciento de cobertura de decisiones.
@@ -102,6 +102,19 @@ En Windows puede abrirse con:
 
     Start-Process msedge.exe (Resolve-Path "target/site/jacoco/index.html").Path
 
+## Ejecutar la aplicacion
+
+Primero se debe construir el archivo JAR:
+
+    mvn clean verify
+
+Despues puede ejecutarse con:
+
+    java -jar target/inventario-multicategoria-1.0-SNAPSHOT.jar
+
+La demostracion registra productos de ropa, gorras, zapatos y dulces,
+realiza movimientos de inventario, genera una alerta de stock bajo y
+consulta productos por categoria.
 ## Integracion continua
 
 El archivo .github/workflows/maven.yml ejecuta automaticamente:
