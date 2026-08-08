@@ -112,8 +112,7 @@ Despues puede ejecutarse con:
 
     java -jar target/inventario-multicategoria-1.0-SNAPSHOT.jar
 
-La demostracion registra productos de ropa, gorras, zapatos y dulces,
-realiza movimientos de inventario, genera una alerta de stock bajo y
+La demostracion registra productos de ropa, gorras, zapatos y dulces, realiza movimientos de inventario, genera una alerta de stock bajo y
 consulta productos por categoria.
 ## Integracion continua
 
